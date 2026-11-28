@@ -143,6 +143,10 @@ html[saved-theme="dark"] img[src$="natastro.svg"] {
   filter: invert(1);
 }
 
+html[saved-theme="dark"] img[src$="epj-plus.svg"] {
+  filter: invert(1);
+}
+
 html[saved-theme="light"] img[src$="arxiv.svg"] {
   filter: invert(1);
 }
