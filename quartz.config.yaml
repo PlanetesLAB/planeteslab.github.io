@@ -289,11 +289,6 @@ plugins:
     enabled: true
   - source: ./quartz/plugins/local/disable-popovers
     enabled: true
-  - source: ./quartz/plugins/local/mdbook-nav
-    enabled: true
-    layout:
-      position: afterBody
-      priority: 50
 layout:
   groups:
     toolbar:
