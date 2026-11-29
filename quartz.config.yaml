@@ -7,7 +7,7 @@ configuration:
   analytics:
     provider: plausible
   locale: en-US
-  baseUrl: planeteslab.github.io
+  baseUrl: planeteslab.org
   ignorePatterns:
     - private
     - templates
