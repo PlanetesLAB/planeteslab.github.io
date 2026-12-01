@@ -67,5 +67,17 @@ JCH2DOH, JCH3OD
 2. JCH2DOH -> CH3OD (wrong)
 3. JCH3OD -> CH3OD
 
+Network: DCNO-4333
+
+Older network DCNO - 3333 (with bugs)
 - HCO+ + e-: x0.1 x0.01 
+	- HCO+ goes up ×2.7 and ×4.2, most strongly in the outer disk (×3.2 and ×5.3 beyond 90 au).
+	- N2H+ goes down ×0.89 and ×0.75.
+	- So HCO+ is limited by recombination. Matching it would need about ×2 in the total rate, somewhere between α ×1 and ×0.1,
 - Higher Xray lum (same as top + this)
+	- X-rays raise N2H+ 2–4× more than HCO+: at ×2.3, N2H+ goes up ×1.54 against HCO+ ×1.13. The same holds with GRAIN- reactions included.
+	- Higher L_X can't bring HCO+ up without N2H+ overshooting.
+	- CO is unchanged within 3%.
+
+Effects of Depletion profile
+and Depletion profile+recombination of HCO+
