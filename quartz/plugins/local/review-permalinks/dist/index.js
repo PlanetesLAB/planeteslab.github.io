@@ -7,7 +7,7 @@ import { globbySync } from "globby";
 // ../../builtins/frontmatter.ts
 import matter from "gray-matter";
 import remarkFrontmatter from "remark-frontmatter";
-import yaml from "js-yaml";
+import { loadAll, JSON_SCHEMA } from "js-yaml";
 import toml from "toml";
 
 // ../../../util/pluginErrors.ts
@@ -68,7 +68,7 @@ function readFrontmatterData(source, options = {}) {
       delimiters: options.delimiters ?? frontmatterDefaults.delimiters,
       language,
       engines: {
-        yaml: (s) => yaml.load(s, { schema: yaml.JSON_SCHEMA }),
+        yaml: (s) => loadAll(s, { schema: JSON_SCHEMA })[0],
         toml: (s) => toml.parse(s),
         javascript: refuseJavaScript,
         js: refuseJavaScript

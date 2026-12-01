@@ -11,6 +11,7 @@ The `build` command transforms your Markdown content into a static HTML website.
 | Flag              | Shorthand | Description                                                                        | Default            |
 | ----------------- | --------- | ---------------------------------------------------------------------------------- | ------------------ |
 | `--directory`     | `-d`      | The content folder                                                                 | `content`          |
+| `--config`        | `-C`      | Path to the config file to load (see [[#Custom config file]])                      | quartz.config.yaml |
 | `--verbose`       | `-v`      | Print detailed build information (see [[#Verbose output]])                         | `false`            |
 | `--output`        | `-o`      | The directory where the built site will be saved                                   | `public`           |
 | `--serve`         |           | Start a local development server                                                   | `false`            |
@@ -55,6 +56,24 @@ If you have a very large vault, you can limit the number of concurrent workers t
 ```shell
 npx quartz build --concurrency 2
 ```
+
+### Custom config file
+
+By default Quartz loads `quartz.config.yaml` from the current working directory. Use `--config` (or `-C`) to point at a config file elsewhere — for example when the config lives alongside your content rather than inside the Quartz install.
+
+```shell
+npx quartz build --config ../my-vault/quartz.config.yaml
+```
+
+`quartz.lock.json` is read from the same folder as the config, so a site's repository can hold its content, `quartz.config.yaml` and `quartz.lock.json` together while Quartz is checked out elsewhere. Plugins are still installed into Quartz's `.quartz/plugins/`. Use the same `--config` with the [[cli/plugin|plugin]] commands, which pin plugins in that lockfile. (A config in a folder without a lockfile keeps using an existing `quartz.lock.json` in Quartz's folder.) The [[github-action|Quartz GitHub Action]] builds sites this way.
+
+```shell
+npx quartz plugin install --config ../my-vault/quartz.config.yaml
+npx quartz build --config ../my-vault/quartz.config.yaml -d ../my-vault/content
+```
+
+> [!note]
+> The shorthand for `--config` is an uppercase `-C`. A lowercase `-c` is the shorthand for `--concurrency`, so the two are distinct.
 
 ### Verbose output
 
