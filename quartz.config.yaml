@@ -47,6 +47,10 @@ configuration:
   contentIndex:
     enableSiteMap: true
     enableRSS: true
+  fonts:
+    header: Zalando Sans Expanded
+    body: Work Sans
+    code: JetBrains Mono
 plugins:
   - source: ./quartz/plugins/local/review-permalinks
     enabled: true
@@ -119,12 +123,6 @@ plugins:
   - source: github:quartz-community/roam
     enabled: false
     order: 92
-  - source: github:quartz-community/fonts
-    enabled: true
-    options:
-      header: Zalando Sans Expanded
-      body: Work Sans
-      code: JetBrains Mono
   - source: ./quartz/plugins/local/explicit-publish
     enabled: true
   - source: github:quartz-community/unlisted-pages
